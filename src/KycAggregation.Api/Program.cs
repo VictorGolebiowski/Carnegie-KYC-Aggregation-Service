@@ -1,9 +1,24 @@
+using KycAggregation.Api.Clients;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+
+var customerDataBaseAddress = builder.Configuration["CustomerDataApi:BaseAddress"]
+    ?? throw new InvalidOperationException("CustomerDataApi:BaseAddress is not configured.");
+
+builder.Services.AddHttpClient<ICustomerDataClient, CustomerDataClient>(client =>
+{
+    client.BaseAddress = new Uri(customerDataBaseAddress.TrimEnd('/') + "/");
+})
+.AddPolicyHandler((serviceProvider, _) =>
+{
+    var logger = serviceProvider.GetRequiredService<ILogger<CustomerDataClient>>();
+    return CustomerDataRetryPolicy.Create(logger);
+});
+
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
