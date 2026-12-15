@@ -1,4 +1,7 @@
 using KycAggregation.Api.Clients;
+using KycAggregation.Api.Data;
+using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -21,7 +24,20 @@ builder.Services.AddHttpClient<ICustomerDataClient, CustomerDataClient>(client =
 
 builder.Services.AddOpenApi();
 
+var databasePath = Path.Combine(builder.Environment.ContentRootPath, "kyc.db");
+var connectionString = new SqliteConnectionStringBuilder { DataSource = databasePath }.ToString();
+
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
+    options.UseSqlite(connectionString));
+builder.Services.AddScoped<IKycRepository, KycRepository>();
+
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    dbContext.Database.EnsureCreated();
+}
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
