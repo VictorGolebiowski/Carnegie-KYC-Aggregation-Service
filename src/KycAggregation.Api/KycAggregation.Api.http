@@ -4,3 +4,8 @@ GET {{KycAggregation.Api_HostAddress}}/health
 Accept: application/json
 
 ###
+
+GET {{KycAggregation.Api_HostAddress}}/kyc-data/19800115-1234
+Accept: application/json
+
+###
