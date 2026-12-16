@@ -1,5 +1,6 @@
 using KycAggregation.Api.Clients;
 using KycAggregation.Api.Data;
+using KycAggregation.Api.Services;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 
@@ -30,6 +31,7 @@ var connectionString = new SqliteConnectionStringBuilder { DataSource = database
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlite(connectionString));
 builder.Services.AddScoped<IKycRepository, KycRepository>();
+builder.Services.AddScoped<IKycAggregationService, KycAggregationService>();
 
 var app = builder.Build();
 
