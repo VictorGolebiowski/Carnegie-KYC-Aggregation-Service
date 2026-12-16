@@ -2,4 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/KycAggregation.Api/KycAggregation.Api.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/KycAggregation.Api.Tests/KycAggregation.Api.Tests.csproj" />
+  </Folder>
 </Solution>
